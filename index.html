@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="日常打卡静态界面网站，适合直接部署到 Cloudflare Pages。"
+    />
+    <title>PulseDay 日常打卡</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="主导航">
+        <a class="brand" href="./index.html" aria-label="PulseDay 首页">
+          <span class="brand-mark">P</span>
+          <span>PulseDay</span>
+        </a>
+
+        <nav class="nav-list" aria-label="页面">
+          <a class="nav-item active" href="./index.html">
+            <i data-lucide="layout-dashboard" aria-hidden="true"></i>
+            <span>总览</span>
+          </a>
+          <a class="nav-item" href="./checkin.html">
+            <i data-lucide="calendar-check" aria-hidden="true"></i>
+            <span>打卡</span>
+          </a>
+          <a class="nav-item" href="./goals.html">
+            <i data-lucide="target" aria-hidden="true"></i>
+            <span>目标</span>
+          </a>
+          <a class="nav-item" href="./stats.html">
+            <i data-lucide="bar-chart-3" aria-hidden="true"></i>
+            <span>统计</span>
+          </a>
+        </nav>
+
+        <div class="rail-profile" aria-label="用户信息">
+          <img src="./assets/user-avatar.svg" alt="" />
+          <div>
+            <strong>早安计划</strong>
+            <span>连续第 18 天</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" aria-label="打开菜单">
+            <i data-lucide="menu" aria-hidden="true"></i>
+          </button>
+          <div>
+            <p class="eyebrow">今天 · 06 月 22 日</p>
+            <h1>日常打卡</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="通知">
+              <i data-lucide="bell" aria-hidden="true"></i>
+            </button>
+            <button class="avatar-button" type="button" aria-label="个人中心">
+              <img src="./assets/user-avatar.svg" alt="" />
+            </button>
+          </div>
+        </header>
+
+        <section class="hero-grid" aria-label="今日打卡状态">
+          <article class="today-panel">
+            <div class="today-copy">
+              <p class="panel-kicker">今日状态</p>
+              <h2>晨间阅读已完成</h2>
+              <p>
+                保持 18 天连续记录，距离本月全勤还差 4 次。下一项建议在 21:30 前完成。
+              </p>
+            </div>
+            <div class="checkin-control" aria-label="今日打卡演示">
+              <button class="checkin-button" id="checkinButton" type="button">
+                <span class="checkin-ring" aria-hidden="true"></span>
+                <i data-lucide="check" aria-hidden="true"></i>
+                <span>已打卡</span>
+              </button>
+              <div class="time-chip">
+                <i data-lucide="clock-3" aria-hidden="true"></i>
+                <span id="checkinTime">08:12</span>
+              </div>
+            </div>
+            <img class="panel-art" src="./assets/checkin-visual.svg" alt="" />
+          </article>
+
+          <article class="focus-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">本周专注</p>
+                <h2>86%</h2>
+              </div>
+              <span class="status-badge">高于上周</span>
+            </div>
+            <div class="radial-meter" style="--value: 86" aria-label="本周完成率 86%">
+              <span>86%</span>
+            </div>
+            <div class="meter-meta">
+              <span>完成 24 项</span>
+              <span>待完成 4 项</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <article class="panel weekly-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">7 日节奏</p>
+                <h2>连续记录</h2>
+              </div>
+              <button class="ghost-button" type="button">
+                <i data-lucide="filter" aria-hidden="true"></i>
+                <span>筛选</span>
+              </button>
+            </div>
+
+            <div class="week-strip" aria-label="最近七天打卡">
+              <div class="day-card done">
+                <span>周二</span>
+                <strong>16</strong>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </div>
+              <div class="day-card done">
+                <span>周三</span>
+                <strong>17</strong>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </div>
+              <div class="day-card rest">
+                <span>周四</span>
+                <strong>18</strong>
+                <i data-lucide="coffee" aria-hidden="true"></i>
+              </div>
+              <div class="day-card done">
+                <span>周五</span>
+                <strong>19</strong>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </div>
+              <div class="day-card done">
+                <span>周六</span>
+                <strong>20</strong>
+                <i data-lucide="check" aria-hidden="true"></i>
+              </div>
+              <div class="day-card missed">
+                <span>周日</span>
+                <strong>21</strong>
+                <i data-lucide="minus" aria-hidden="true"></i>
+              </div>
+              <div class="day-card today done">
+                <span>今天</span>
+                <strong>22</strong>
+                <i data-lucide="sparkles" aria-hidden="true"></i>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel habits-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">今日习惯</p>
+                <h2>4 / 5 完成</h2>
+              </div>
+              <button class="icon-button compact" type="button" aria-label="新增习惯">
+                <i data-lucide="plus" aria-hidden="true"></i>
+              </button>
+            </div>
+
+            <div class="habit-list">
+              <label class="habit-row complete">
+                <input type="checkbox" checked />
+                <span class="habit-icon green"><i data-lucide="book-open" aria-hidden="true"></i></span>
+                <span>
+                  <strong>晨间阅读</strong>
+                  <small>25 分钟 · 08:12</small>
+                </span>
+              </label>
+              <label class="habit-row complete">
+                <input type="checkbox" checked />
+                <span class="habit-icon coral"><i data-lucide="dumbbell" aria-hidden="true"></i></span>
+                <span>
+                  <strong>力量训练</strong>
+                  <small>32 分钟 · 12:40</small>
+                </span>
+              </label>
+              <label class="habit-row complete">
+                <input type="checkbox" checked />
+                <span class="habit-icon yellow"><i data-lucide="droplets" aria-hidden="true"></i></span>
+                <span>
+                  <strong>饮水 8 杯</strong>
+                  <small>已完成 · 16:05</small>
+                </span>
+              </label>
+              <label class="habit-row complete">
+                <input type="checkbox" checked />
+                <span class="habit-icon violet"><i data-lucide="pen-line" aria-hidden="true"></i></span>
+                <span>
+                  <strong>复盘日志</strong>
+                  <small>220 字 · 20:18</small>
+                </span>
+              </label>
+              <label class="habit-row">
+                <input type="checkbox" />
+                <span class="habit-icon ink"><i data-lucide="moon" aria-hidden="true"></i></span>
+                <span>
+                  <strong>早睡提醒</strong>
+                  <small>目标 23:00 前</small>
+                </span>
+              </label>
+            </div>
+          </article>
+
+          <article class="panel calendar-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">六月</p>
+                <h2>月历热力</h2>
+              </div>
+              <div class="segmented" aria-label="视图切换">
+                <button class="active" type="button" data-calendar-tab="month" aria-pressed="true">月</button>
+                <button type="button" data-calendar-tab="quarter" aria-pressed="false">季</button>
+              </div>
+            </div>
+
+            <div class="calendar-grid" data-calendar-view="month" aria-label="六月打卡月历">
+              <span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span>
+              <button class="cal-day muted" type="button">26</button>
+              <button class="cal-day muted" type="button">27</button>
+              <button class="cal-day muted" type="button">28</button>
+              <button class="cal-day muted" type="button">29</button>
+              <button class="cal-day muted" type="button">30</button>
+              <button class="cal-day level-2" type="button">1</button>
+              <button class="cal-day level-3" type="button">2</button>
+              <button class="cal-day level-1" type="button">3</button>
+              <button class="cal-day level-3" type="button">4</button>
+              <button class="cal-day level-2" type="button">5</button>
+              <button class="cal-day level-3" type="button">6</button>
+              <button class="cal-day level-3" type="button">7</button>
+              <button class="cal-day level-2" type="button">8</button>
+              <button class="cal-day level-3" type="button">9</button>
+              <button class="cal-day level-2" type="button">10</button>
+              <button class="cal-day level-1" type="button">11</button>
+              <button class="cal-day level-3" type="button">12</button>
+              <button class="cal-day level-2" type="button">13</button>
+              <button class="cal-day level-3" type="button">14</button>
+              <button class="cal-day level-3" type="button">15</button>
+              <button class="cal-day level-2" type="button">16</button>
+              <button class="cal-day level-3" type="button">17</button>
+              <button class="cal-day rest" type="button">18</button>
+              <button class="cal-day level-3" type="button">19</button>
+              <button class="cal-day level-2" type="button">20</button>
+              <button class="cal-day missed" type="button">21</button>
+              <button class="cal-day today" type="button">22</button>
+              <button class="cal-day next" type="button">23</button>
+              <button class="cal-day next" type="button">24</button>
+              <button class="cal-day next" type="button">25</button>
+              <button class="cal-day next" type="button">26</button>
+              <button class="cal-day next" type="button">27</button>
+              <button class="cal-day next" type="button">28</button>
+              <button class="cal-day next" type="button">29</button>
+            </div>
+
+            <div class="quarter-grid" data-calendar-view="quarter" hidden aria-label="季度打卡汇总">
+              <div class="quarter-card">
+                <span>四月</span>
+                <strong>82%</strong>
+                <div class="progress-track"><span style="width: 82%"></span></div>
+                <small>完成 74 / 90 项</small>
+              </div>
+              <div class="quarter-card">
+                <span>五月</span>
+                <strong>88%</strong>
+                <div class="progress-track"><span style="width: 88%"></span></div>
+                <small>完成 82 / 93 项</small>
+              </div>
+              <div class="quarter-card active">
+                <span>六月</span>
+                <strong>91%</strong>
+                <div class="progress-track"><span style="width: 91%"></span></div>
+                <small>完成 71 / 78 项</small>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel insights-panel">
+            <div class="panel-head">
+              <div>
+                <p class="panel-kicker">趋势</p>
+                <h2>稳定提升</h2>
+              </div>
+              <span class="status-badge muted">近 30 天</span>
+            </div>
+            <div class="bar-chart" aria-label="近六周完成量">
+              <span style="--h: 46%"></span>
+              <span style="--h: 62%"></span>
+              <span style="--h: 55%"></span>
+              <span style="--h: 76%"></span>
+              <span style="--h: 68%"></span>
+              <span style="--h: 88%"></span>
+            </div>
+            <ul class="insight-list">
+              <li><strong>最高效时段</strong><span>07:00 - 09:00</span></li>
+              <li><strong>最长连续</strong><span>18 天</span></li>
+              <li><strong>本月完成</strong><span>71 次</span></li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

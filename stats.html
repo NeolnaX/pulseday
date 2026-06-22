@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>统计 · PulseDay</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="主导航">
+        <a class="brand" href="./index.html" aria-label="PulseDay 首页"><span class="brand-mark">P</span><span>PulseDay</span></a>
+        <nav class="nav-list" aria-label="页面">
+          <a class="nav-item" href="./index.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>总览</span></a>
+          <a class="nav-item" href="./checkin.html"><i data-lucide="calendar-check" aria-hidden="true"></i><span>打卡</span></a>
+          <a class="nav-item" href="./goals.html"><i data-lucide="target" aria-hidden="true"></i><span>目标</span></a>
+          <a class="nav-item active" href="./stats.html"><i data-lucide="bar-chart-3" aria-hidden="true"></i><span>统计</span></a>
+        </nav>
+        <div class="rail-profile" aria-label="用户信息">
+          <img src="./assets/user-avatar.svg" alt="" />
+          <div><strong>早安计划</strong><span>连续第 18 天</span></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" aria-label="打开菜单"><i data-lucide="menu" aria-hidden="true"></i></button>
+          <div><p class="eyebrow">数据统计</p><h1>习惯趋势</h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="导出"><i data-lucide="download" aria-hidden="true"></i></button>
+            <button class="avatar-button" type="button" aria-label="个人中心"><img src="./assets/user-avatar.svg" alt="" /></button>
+          </div>
+        </header>
+
+        <section class="stats-grid">
+          <article class="panel stats-wide">
+            <div class="panel-head"><div><p class="panel-kicker">完成曲线</p><h2>近 12 周</h2></div><span class="status-badge">+12%</span></div>
+            <div class="line-chart" aria-label="近十二周完成曲线">
+              <span style="--x: 4%; --y: 66%"></span><span style="--x: 13%; --y: 58%"></span><span style="--x: 22%; --y: 62%"></span><span style="--x: 31%; --y: 45%"></span><span style="--x: 40%; --y: 48%"></span><span style="--x: 49%; --y: 36%"></span><span style="--x: 58%; --y: 42%"></span><span style="--x: 67%; --y: 30%"></span><span style="--x: 76%; --y: 28%"></span><span style="--x: 85%; --y: 22%"></span><span style="--x: 94%; --y: 18%"></span>
+            </div>
+          </article>
+          <article class="panel">
+            <div class="panel-head"><div><p class="panel-kicker">排行榜</p><h2>习惯表现</h2></div></div>
+            <ul class="rank-list">
+              <li><span>1</span><strong>复盘日志</strong><em>96%</em></li>
+              <li><span>2</span><strong>晨间阅读</strong><em>91%</em></li>
+              <li><span>3</span><strong>饮水 8 杯</strong><em>84%</em></li>
+              <li><span>4</span><strong>力量训练</strong><em>76%</em></li>
+            </ul>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

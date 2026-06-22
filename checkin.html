@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>打卡 · PulseDay</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="主导航">
+        <a class="brand" href="./index.html" aria-label="PulseDay 首页">
+          <span class="brand-mark">P</span>
+          <span>PulseDay</span>
+        </a>
+        <nav class="nav-list" aria-label="页面">
+          <a class="nav-item" href="./index.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>总览</span></a>
+          <a class="nav-item active" href="./checkin.html"><i data-lucide="calendar-check" aria-hidden="true"></i><span>打卡</span></a>
+          <a class="nav-item" href="./goals.html"><i data-lucide="target" aria-hidden="true"></i><span>目标</span></a>
+          <a class="nav-item" href="./stats.html"><i data-lucide="bar-chart-3" aria-hidden="true"></i><span>统计</span></a>
+        </nav>
+        <div class="rail-profile" aria-label="用户信息">
+          <img src="./assets/user-avatar.svg" alt="" />
+          <div><strong>早安计划</strong><span>连续第 18 天</span></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" aria-label="打开菜单"><i data-lucide="menu" aria-hidden="true"></i></button>
+          <div><p class="eyebrow">打卡中心</p><h1>今日任务</h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="同步"><i data-lucide="refresh-cw" aria-hidden="true"></i></button>
+            <button class="avatar-button" type="button" aria-label="个人中心"><img src="./assets/user-avatar.svg" alt="" /></button>
+          </div>
+        </header>
+
+        <section class="page-banner checkin-banner">
+          <div>
+            <p class="panel-kicker">下一项 · 21:30</p>
+            <h2>睡前拉伸</h2>
+            <p>今天还剩 1 项未完成，当前完成率 80%。</p>
+          </div>
+          <button class="primary-action" type="button"><i data-lucide="check-circle-2" aria-hidden="true"></i><span>完成打卡</span></button>
+        </section>
+
+        <section class="routine-grid">
+          <article class="panel routine-panel">
+            <div class="panel-head"><div><p class="panel-kicker">时间线</p><h2>今日记录</h2></div><span class="status-badge">4 / 5</span></div>
+            <ol class="timeline-list">
+              <li class="done"><span>08:12</span><strong>晨间阅读</strong><small>25 分钟</small></li>
+              <li class="done"><span>12:40</span><strong>力量训练</strong><small>32 分钟</small></li>
+              <li class="done"><span>16:05</span><strong>饮水 8 杯</strong><small>已完成</small></li>
+              <li class="done"><span>20:18</span><strong>复盘日志</strong><small>220 字</small></li>
+              <li><span>21:30</span><strong>睡前拉伸</strong><small>待完成</small></li>
+            </ol>
+          </article>
+
+          <article class="panel routine-panel">
+            <div class="panel-head"><div><p class="panel-kicker">快速补卡</p><h2>常用习惯</h2></div><button class="icon-button compact" type="button" aria-label="编辑"><i data-lucide="pencil" aria-hidden="true"></i></button></div>
+            <div class="quick-check-grid">
+              <button type="button"><i data-lucide="book-open" aria-hidden="true"></i><span>阅读</span></button>
+              <button type="button"><i data-lucide="dumbbell" aria-hidden="true"></i><span>运动</span></button>
+              <button type="button"><i data-lucide="droplets" aria-hidden="true"></i><span>饮水</span></button>
+              <button type="button"><i data-lucide="pen-line" aria-hidden="true"></i><span>日志</span></button>
+              <button type="button"><i data-lucide="moon" aria-hidden="true"></i><span>早睡</span></button>
+              <button type="button"><i data-lucide="plus" aria-hidden="true"></i><span>添加</span></button>
+            </div>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

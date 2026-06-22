@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>目标 · PulseDay</title>
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="rail" aria-label="主导航">
+        <a class="brand" href="./index.html" aria-label="PulseDay 首页"><span class="brand-mark">P</span><span>PulseDay</span></a>
+        <nav class="nav-list" aria-label="页面">
+          <a class="nav-item" href="./index.html"><i data-lucide="layout-dashboard" aria-hidden="true"></i><span>总览</span></a>
+          <a class="nav-item" href="./checkin.html"><i data-lucide="calendar-check" aria-hidden="true"></i><span>打卡</span></a>
+          <a class="nav-item active" href="./goals.html"><i data-lucide="target" aria-hidden="true"></i><span>目标</span></a>
+          <a class="nav-item" href="./stats.html"><i data-lucide="bar-chart-3" aria-hidden="true"></i><span>统计</span></a>
+        </nav>
+        <div class="rail-profile" aria-label="用户信息">
+          <img src="./assets/user-avatar.svg" alt="" />
+          <div><strong>早安计划</strong><span>连续第 18 天</span></div>
+        </div>
+      </aside>
+
+      <main class="workspace">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" type="button" aria-label="打开菜单"><i data-lucide="menu" aria-hidden="true"></i></button>
+          <div><p class="eyebrow">目标管理</p><h1>本月目标</h1></div>
+          <div class="topbar-actions">
+            <button class="icon-button" type="button" aria-label="新增目标"><i data-lucide="plus" aria-hidden="true"></i></button>
+            <button class="avatar-button" type="button" aria-label="个人中心"><img src="./assets/user-avatar.svg" alt="" /></button>
+          </div>
+        </header>
+
+        <section class="goal-board">
+          <article class="goal-card strong">
+            <div class="goal-icon"><i data-lucide="flame" aria-hidden="true"></i></div>
+            <p>连续打卡</p>
+            <h2>30 天</h2>
+            <div class="progress-track"><span style="width: 60%"></span></div>
+            <small>已完成 18 天</small>
+          </article>
+          <article class="goal-card">
+            <div class="goal-icon green"><i data-lucide="book-open" aria-hidden="true"></i></div>
+            <p>阅读时长</p>
+            <h2>900 分钟</h2>
+            <div class="progress-track"><span style="width: 72%"></span></div>
+            <small>当前 648 分钟</small>
+          </article>
+          <article class="goal-card">
+            <div class="goal-icon coral"><i data-lucide="dumbbell" aria-hidden="true"></i></div>
+            <p>运动次数</p>
+            <h2>20 次</h2>
+            <div class="progress-track"><span style="width: 65%"></span></div>
+            <small>当前 13 次</small>
+          </article>
+          <article class="goal-card">
+            <div class="goal-icon violet"><i data-lucide="notebook-pen" aria-hidden="true"></i></div>
+            <p>复盘日志</p>
+            <h2>24 篇</h2>
+            <div class="progress-track"><span style="width: 83%"></span></div>
+            <small>当前 20 篇</small>
+          </article>
+        </section>
+      </main>
+    </div>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>
